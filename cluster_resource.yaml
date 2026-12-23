@@ -1,0 +1,52 @@
+__default__:
+  nCPUs: "{threads}"    # Set the number of threads dynamically based on the rule
+  memory: 30000         # 30 GB memory per job as default
+  gres: "localtmp:10G"  # 10 GB temporary space for each rule — mandatory on this HPC
+  maxTime: "06:00:00"   # 6 hours per job default
+  name: "{rule}.{wildcards}"  # Dynamic job name based on rule and wildcards
+  output: "snakemake_logs/{rule}.{wildcards}.out"  # Standard output file for each job
+  error:  "snakemake_logs/{rule}.{wildcards}.err"  # Standard error file for each job
+
+adapter_trim:
+  memory: 16000         # 16 GB memory for trimming
+  nCPUs: 4
+  maxTime: "06:00:00"
+  output: "snakemake_logs/adapter_trim/{rule}.{wildcards.sample}.out"
+  error:  "snakemake_logs/adapter_trim/{rule}.{wildcards.sample}.err"
+
+fastqc:
+  memory: 8000          # 8 GB memory for FastQC
+  nCPUs: 4
+  output: "snakemake_logs/fastqc/{rule}.{wildcards.sample}.out"
+  error:  "snakemake_logs/fastqc/{rule}.{wildcards.sample}.err"
+
+ALIGN:
+  memory: 60000         # 60 GB memory for STAR alignment
+  nCPUs: 8
+  maxTime: "08:00:00"   # 8 hours for alignment
+  output: "snakemake_logs/ALIGN/{rule}.{wildcards.sample}.out"
+  error:  "snakemake_logs/ALIGN/{rule}.{wildcards.sample}.err"
+
+samtools:
+  memory: 20000         # 20 GB memory for sorting and indexing
+  nCPUs: 8
+  output: "snakemake_logs/samtools/{rule}.{wildcards.sample}.out"
+  error:  "snakemake_logs/samtools/{rule}.{wildcards.sample}.err"
+
+bigwig:
+  memory: 20000         # 20 GB memory for bigwig conversion
+  nCPUs: 4
+  output: "snakemake_logs/bigwig/{rule}.{wildcards.sample}.out"
+  error:  "snakemake_logs/bigwig/{rule}.{wildcards.sample}.err"
+
+COUNTS:
+  memory: 16000         # 16 GB memory for featureCounts
+  nCPUs: 8
+  output: "snakemake_logs/COUNTS/{rule}.{wildcards.sample}.out"
+  error:  "snakemake_logs/COUNTS/{rule}.{wildcards.sample}.err"
+
+cleanup:
+  memory: 4000          # 4 GB memory sufficient for cleanup
+  nCPUs: 1
+  output: "snakemake_logs/cleanup/{rule}.out"
+  error:  "snakemake_logs/cleanup/{rule}.err"

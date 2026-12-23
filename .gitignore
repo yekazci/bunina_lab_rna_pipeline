@@ -1,0 +1,21 @@
+# Run outputs. modify_this.sh defaults outdir to ${main_dir}/test_snakemake_out,
+# so a run started from a clone writes its results inside the working tree.
+test_snakemake_out/
+Logs_and_Benchmarks/
+
+# SLURM job output. runSnakefile.sh writes these into the pipeline folder.
+slurm_output_*.txt
+slurm_error_*.txt
+
+# verify_md5.sh writes its report into the directory it is run from.
+md5_verification_*.log
+
+.snakemake/
+.ipynb_checkpoints/
+*.bak_*
+
+# test_data/ and human_refs/ are SYMLINKS to files outside this folder: eight
+# FASTQs, the STAR index and the GTF. Git stores a symlink as its target path,
+# so committing them ships broken links and leaks absolute paths.
+test_data/
+human_refs/
